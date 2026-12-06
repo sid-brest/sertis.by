@@ -1,7 +1,7 @@
 import os
 
 # Define the folder path and the rows to replace
-folder_path = "./"
+folder_path = os.path.dirname(os.path.abspath(__file__))
 rows_to_replace = [
     (
         "ТР 2009/013/BY",

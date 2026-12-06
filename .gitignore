@@ -1,2 +1,4 @@
 files/~*.docx
 php/*
+__pycache__/
+*.pyc

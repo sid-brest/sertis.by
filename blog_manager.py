@@ -253,13 +253,14 @@ def import_image(src, num):
         shutil.copyfile(src, dest)
         return dest
     try:
-        from PIL import Image  # необязательная зависимость
+        from PIL import Image, ImageOps  # необязательная зависимость
     except ImportError:
         raise BlogError(
             "Для jpg/png нужен Pillow (pip install pillow) "
             "или сначала сохраните картинку в формате .webp"
         )
     with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im)
         im.thumbnail((1200, 1200))
         im.convert("RGB").save(dest, "WEBP", quality=82)
     return dest

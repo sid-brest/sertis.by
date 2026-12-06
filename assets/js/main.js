@@ -1,119 +1,319 @@
-(function () {
+(() => {
   "use strict";
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim();
-    if (all) {
-      return [...document.querySelectorAll(el)];
+  /* ------------------------- HTTPS редирект (только продакшен) ------------------------- */
+  const isLocalHost =
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1" ||
+    location.hostname === "[::1]" ||
+    location.hostname === "";
+  if (location.protocol === "http:" && !isLocalHost) {
+    location.replace(location.href.replace(/^http:/, "https:"));
+    return;
+  }
+
+  /* ------------------------- Вспомогательные функции ------------------------- */
+  const isBeMode = () =>
+    /(?:^|;\s*)googtrans=\/ru\/be(?:;|$)/.test(document.cookie);
+
+  const cookieFlags = () =>
+    "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+
+  const setLangCookie = (name, value) => {
+    const flags = cookieFlags();
+    document.cookie = `${name}=${value}${flags}`;
+    if (!isLocalHost) {
+      document.cookie = `${name}=${value}${flags}; domain=${location.hostname}`;
+    }
+  };
+
+  const clearLangCookie = (name) => {
+    const expired = "; expires=Thu, 01 Jan 1970 00:00:00 UTC" + cookieFlags();
+    document.cookie = `${name}=${expired}`;
+    if (!isLocalHost) {
+      document.cookie = `${name}=${expired}; domain=${location.hostname}`;
+    }
+  };
+
+  /* ------------------------- Google Translate (только в BE-режиме) ------------------------- */
+  window.googleTranslateElementInit = () => {
+    if (window.google?.translate?.TranslateElement) {
+      new window.google.translate.TranslateElement(
+        { pageLanguage: "ru", includedLanguages: "be", autoDisplay: false },
+        "google_translate_element"
+      );
+    }
+  };
+
+  const setLang = (lang) => {
+    if (lang !== "ru" && lang !== "be") return;
+    if (lang === "ru") {
+      clearLangCookie("googtrans");
     } else {
-      return document.querySelector(el);
+      setLangCookie("googtrans", "/ru/be");
+    }
+    try {
+      localStorage.setItem("sertis_lang", lang);
+    } catch {
+      /* localStorage недоступен */
+    }
+    location.reload();
+  };
+  window.setLang = setLang;
+
+  const initLanguage = () => {
+    const be = isBeMode();
+    document.documentElement.lang = be ? "be" : "ru";
+
+    const btnRu = document.getElementById("btnRu");
+    const btnBe = document.getElementById("btnBe");
+    if (btnRu && btnBe) {
+      btnRu.classList.toggle("active", !be);
+      btnRu.setAttribute("aria-pressed", String(!be));
+      btnBe.classList.toggle("active", be);
+      btnBe.setAttribute("aria-pressed", String(be));
+
+      btnRu.addEventListener("click", () => setLang("ru"));
+      btnBe.addEventListener("click", () => setLang("be"));
+    }
+
+    if (be && !document.getElementById("gt-script")) {
+      const s = document.createElement("script");
+      s.id = "gt-script";
+      s.src =
+        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.async = true;
+      document.head.appendChild(s);
     }
   };
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all);
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach((e) => e.addEventListener(type, listener));
-      } else {
-        selectEl.addEventListener(type, listener);
-      }
-    }
-  };
+  /* ------------------------- Шапка и кнопка «Наверх» ------------------------- */
+  const initScrollUi = () => {
+    const header = document.getElementById("header");
+    const backtotop = document.querySelector(".back-to-top");
+    if (!header && !backtotop) return;
 
-  /**
-   * Easy on scroll event listener
-   */
-  const onscroll = (el, listener) => {
-    el.addEventListener("scroll", listener);
-  };
+    let ticking = false;
+    const update = () => {
+      const scrolled = window.scrollY > 100;
+      if (header) header.classList.toggle("header-scrolled", scrolled);
+      if (backtotop) backtotop.classList.toggle("active", scrolled);
+      ticking = false;
+    };
 
-  /**
-   * Toggle .header-scrolled class to #header when page is scrolled
-   */
-  let selectHeader = select("#header");
-  if (selectHeader) {
-    const headerScrolled = () => {
-      if (window.scrollY > 100) {
-        selectHeader.classList.add("header-scrolled");
-      } else {
-        selectHeader.classList.remove("header-scrolled");
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
       }
     };
-    window.addEventListener("load", headerScrolled);
-    onscroll(document, headerScrolled);
-  }
 
-  /**
-   * Back to top button
-   */
-  let backtotop = select(".back-to-top");
-  if (backtotop) {
-    const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add("active");
-      } else {
-        backtotop.classList.remove("active");
-      }
-    };
-    window.addEventListener("load", toggleBacktotop);
-    onscroll(document, toggleBacktotop);
-  }
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-  /**
-   * Mobile nav toggle
-   */
-  on("click", ".mobile-nav-toggle", function (e) {
-    var isOpen = select("#navbar").classList.toggle("navbar-mobile");
-    this.classList.toggle("bi-list");
-    this.classList.toggle("bi-x");
-    this.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  // Кнопка меню — <i role="button">: Enter и Пробел работают как клик
-  on("keydown", ".mobile-nav-toggle", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      this.click();
-    }
-  });
-
-  /**
-   * Mobile nav dropdowns activate
-   */
-  on(
-    "click",
-    ".navbar .dropdown > a",
-    function (e) {
-      if (select("#navbar").classList.contains("navbar-mobile")) {
+    if (backtotop) {
+      backtotop.addEventListener("click", (e) => {
         e.preventDefault();
-        this.nextElementSibling.classList.toggle("dropdown-active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  };
+
+  /* ------------------------- Навигация и «Связь с нами» ------------------------- */
+  const initNavigation = () => {
+    const navbar = document.getElementById("navbar");
+    const toggleBtn = document.querySelector(".mobile-nav-toggle");
+    const contactMenu = document.getElementById("options-menu");
+    const contactToggle = document.querySelector("[data-contact-toggle]");
+
+    const closeContactMenu = () => {
+      if (!contactMenu) return;
+      contactMenu.classList.remove("is-open");
+      if (contactToggle) contactToggle.setAttribute("aria-expanded", "false");
+    };
+
+    const closeMobileNav = () => {
+      if (!navbar || !navbar.classList.contains("navbar-mobile")) return;
+      navbar.classList.remove("navbar-mobile");
+      if (toggleBtn) {
+        toggleBtn.classList.add("bi-list");
+        toggleBtn.classList.remove("bi-x");
+        toggleBtn.setAttribute("aria-expanded", "false");
       }
-    },
-    true
-  );
+      closeContactMenu();
+    };
 
-  /**
-   * Hero carousel indicators
-   */
-  let heroCarouselIndicators = select("#hero-carousel-indicators");
-  let heroCarouselItems = select("#heroCarousel .carousel-item", true);
+    if (toggleBtn && navbar) {
+      const toggleMobile = () => {
+        const isOpen = navbar.classList.toggle("navbar-mobile");
+        toggleBtn.classList.toggle("bi-list", !isOpen);
+        toggleBtn.classList.toggle("bi-x", isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      };
 
-  heroCarouselItems.forEach((item, index) => {
-    index === 0
-      ? (heroCarouselIndicators.innerHTML +=
-          "<li data-bs-target='#heroCarousel' data-bs-slide-to='" +
-          index +
-          "' class='active'></li>")
-      : (heroCarouselIndicators.innerHTML +=
-          "<li data-bs-target='#heroCarousel' data-bs-slide-to='" +
-          index +
-          "'></li>");
-  });
+      toggleBtn.addEventListener("click", toggleMobile);
+      toggleBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMobile();
+        }
+      });
+    }
+
+    if (contactToggle && contactMenu) {
+      contactToggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = contactMenu.classList.toggle("is-open");
+        contactToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    document.querySelectorAll(".navbar .dropdown > a").forEach((link) => {
+      if (link.hasAttribute("data-contact-toggle")) return;
+      link.addEventListener("click", (e) => {
+        if (navbar && navbar.classList.contains("navbar-mobile")) {
+          const submenu = link.nextElementSibling;
+          if (submenu) {
+            e.preventDefault();
+            submenu.classList.toggle("dropdown-active");
+          }
+        } else if (link.getAttribute("href") === "#") {
+          e.preventDefault();
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (contactMenu && contactMenu.classList.contains("is-open")) {
+        if (!e.target.closest("#options-menu") && !e.target.closest("[data-contact-toggle]")) {
+          closeContactMenu();
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeContactMenu();
+        closeMobileNav();
+      }
+    });
+  };
+
+  /* ------------------------- Индикаторы слайдера (index.html) ------------------------- */
+  const initHeroCarousel = () => {
+    const indicators = document.getElementById("hero-carousel-indicators");
+    const items = document.querySelectorAll("#heroCarousel .carousel-item");
+    if (!indicators || !items.length) return;
+
+    const frag = document.createDocumentFragment();
+    items.forEach((_, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-bs-target", "#heroCarousel");
+      btn.setAttribute("data-bs-slide-to", String(index));
+      btn.setAttribute("aria-label", `Слайд ${index + 1}`);
+      if (index === 0) {
+        btn.className = "active";
+        btn.setAttribute("aria-current", "true");
+      }
+      frag.appendChild(btn);
+    });
+    indicators.replaceChildren(frag);
+  };
+
+  /* ------------------------- Анимация счётчиков (index.html) ------------------------- */
+  const initCounters = () => {
+    const section = document.querySelector(".row.skills-content");
+    if (!section) return;
+
+    const counters = section.querySelectorAll(".counter[data-target]");
+    if (!counters.length) return;
+
+    const formatNumber = (n) =>
+      Math.floor(n)
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+    const showFinal = () => {
+      counters.forEach((el) => {
+        const target = parseInt(el.getAttribute("data-target") || "0", 10);
+        el.textContent = `${formatNumber(target)}+`;
+      });
+    };
+
+    const reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      showFinal();
+      return;
+    }
+
+    const duration = 600;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const start = performance.now();
+          const targets = Array.from(counters, (el) => ({
+            el,
+            target: parseInt(el.getAttribute("data-target") || "0", 10),
+          }));
+
+          const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            for (const { el, target } of targets) {
+              el.textContent =
+                progress < 1
+                  ? formatNumber(target * progress)
+                  : `${formatNumber(target)}+`;
+            }
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            }
+          };
+
+          requestAnimationFrame(step);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(section);
+  };
+
+  /* ------------------------- Скрытие недоступных изображений ------------------------- */
+  const initImageFallbacks = () => {
+    document.querySelectorAll("img[data-hide-on-error]").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) {
+        img.style.display = "none";
+        return;
+      }
+      img.addEventListener(
+        "error",
+        () => {
+          img.style.display = "none";
+        },
+        { once: true }
+      );
+    });
+  };
+
+  /* ------------------------- Запуск ------------------------- */
+  const init = () => {
+    initLanguage();
+    initScrollUi();
+    initNavigation();
+    initHeroCarousel();
+    initCounters();
+    initImageFallbacks();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

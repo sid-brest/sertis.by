@@ -23,16 +23,11 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com https://www.gstatic.com https://www.google.com https://translate.googleapis.com; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com; frame-src https://yandex.ru https://translate.google.com https://translate.googleapis.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
     />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <script type="text/javascript">
-      if (location.protocol === "http:") {
-        location.protocol = "https:";
-      }
-    </script>
-
-    <meta name="yandex-verification" content="66f652a97dbe60de" />
+<meta name="yandex-verification" content="66f652a97dbe60de" />
     <meta name="yandex-verification" content="8857518120a69631" />
 
     <!-- Favicons -->
@@ -43,18 +38,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..700;1,300..700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
 
     <!-- Vendor CSS Files -->
-    <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet" />
-    <link
+<link
       href="assets/vendor/bootstrap/css/bootstrap.min.css"
       rel="stylesheet"
     />
     <link
-      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css"
       rel="stylesheet"
     />
 
@@ -62,108 +56,10 @@
     <link href="assets/css/style.css" rel="stylesheet" />
     <link href="assets/css/search.css" rel="stylesheet" />
 
-    <!-- Custom styles for second logo -->
-    <style>
-      .logo-2026 {
-        margin-left: 15px;
-        height: auto;
-        max-height: 60px;
-        border-radius: 8px;
-        object-fit: contain;
-      }
-
-      .logos-container {
-        display: flex;
-        align-items: center;
-      }
-
-      @media (max-width: 768px) {
-        .logo-2026 {
-          max-height: 45px;
-          margin-left: 10px;
-        }
-      }
-    
-      /* ====== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====== */
-      .lang-switcher {
-        display: inline-flex;
-        align-items: center;
-        border: 1.5px solid rgba(102, 12, 0, 0.35);
-        border-radius: 4px;
-        overflow: hidden;
-        margin-left: 14px;
-        flex-shrink: 0;
-        height: 32px;
-      }
-      .lang-switcher__btn {
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        font-family: "Open Sans", sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        padding: 0 10px;
-        height: 100%;
-        color: #556270;
-        transition: background 0.18s, color 0.18s;
-        line-height: 1;
-        text-transform: uppercase;
-      }
-      .lang-switcher__btn:hover {
-        background: rgba(102, 12, 0, 0.08);
-        color: #660c00;
-      }
-      .lang-switcher__btn.active {
-        background: #660c00;
-        color: #fff;
-      }
-      .lang-switcher__divider {
-        width: 1px;
-        height: 18px;
-        background: rgba(102, 12, 0, 0.3);
-        flex-shrink: 0;
-      }
-
-      /* Прячем всё лишнее от Google Translate */
-      .goog-te-banner-frame,
-      .goog-te-menu-frame {
-        display: none !important;
-      }
-      body {
-        top: 0 !important;
-      }
-      .skiptranslate {
-        visibility: hidden;
-        height: 0 !important;
-        overflow: hidden;
-      }
-      #google_translate_element {
-        position: absolute;
-        left: -9999px;
-        top: -9999px;
-        visibility: hidden;
-      }
-</style>
-  </head>
+</head>
 
   <body>
-    <!-- Countdown Banner -->
-    <!-- <div id="countdownBanner" class="countdown-banner">
-      <div class="countdown-content">
-        <span class="countdown-text">
-          
-        </span>
-        <button
-          class="close-banner"
-          onclick="closeCountdownBanner()"
-          aria-label="Закрыть баннер"
-        >
-          <i class="bi bi-x-lg"></i>
-        </button>
-      </div>
-    </div> -->
-    <!-- ======= Header ======= -->
+<!-- ======= Header ======= -->
     <header id="header" class="fixed-top d-flex align-items-center">
       <div class="container d-flex align-items-center">
         <div class="logos-container me-auto">
@@ -270,10 +166,10 @@
             <li><a href="blog.html">Новости</a></li>
             <li><a href="contact.html">Контакты</a></li>
             <li class="dropdown">
-              <a href="#" class="getstarted" onclick="toggleMenu(event)">
+              <a href="#" class="getstarted" data-contact-toggle aria-haspopup="true" aria-expanded="false" aria-controls="options-menu">
                 <span>Связь с нами</span>
               </a>
-              <ul id="options-menu" style="display: none">
+              <ul id="options-menu">
                 <li>
                   <a href="tel:+375162556868">Позвонить</a>
                 </li>
@@ -300,24 +196,7 @@
                 </li>
               </ul>
             </li>
-            <script>
-              function toggleMenu(event) {
-                event.preventDefault();
-                const menu = document.getElementById("options-menu");
-                menu.style.display =
-                  menu.style.display === "none" ? "block" : "none";
-              }
-
-              // Close the menu if clicking outside of it
-              document.addEventListener("click", function (event) {
-                const menu = document.getElementById("options-menu");
-                const target = event.target;
-                if (target.closest(".dropdown") === null) {
-                  menu.style.display = "none";
-                }
-              });
-            </script>
-          </ul>
+</ul>
 
           <i class="bi bi-list mobile-nav-toggle" role="button" tabindex="0" aria-label="Меню" aria-controls="navbar" aria-expanded="false"></i>
         </nav>
@@ -329,6 +208,8 @@
           id="headerSearchBtn"
           aria-label="Поиск по сайту"
           title="Поиск по сайту (Ctrl+K)"
+          aria-expanded="false"
+          aria-controls="searchModal"
         >
           <i class="bi bi-search" aria-hidden="true"></i>
         </button>
@@ -343,7 +224,6 @@
           <button
             class="lang-switcher__btn active"
             id="btnRu"
-            onclick="setLang('ru')"
             aria-pressed="true"
             title="Русский язык"
            type="button">
@@ -353,7 +233,6 @@
           <button
             class="lang-switcher__btn"
             id="btnBe"
-            onclick="setLang('be')"
             aria-pressed="false"
             title="Беларуская мова"
            type="button">
@@ -377,7 +256,7 @@
         class="carousel slide carousel-fade"
         data-bs-ride="carousel"
       >
-        <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
+        <div class="carousel-indicators" id="hero-carousel-indicators"></div>
 
         <div class="carousel-inner" role="listbox">
           <!-- Slide 1 -->
@@ -462,29 +341,31 @@
           </div>
         </div>
 
-        <a
+        <button
           class="carousel-control-prev"
-          href="#heroCarousel"
-          role="button"
+          type="button"
+          data-bs-target="#heroCarousel"
           data-bs-slide="prev"
+          aria-label="Предыдущий слайд"
         >
           <span
             class="carousel-control-prev-icon bi bi-chevron-left"
             aria-hidden="true"
           ></span>
-        </a>
+        </button>
 
-        <a
+        <button
           class="carousel-control-next"
-          href="#heroCarousel"
-          role="button"
+          type="button"
+          data-bs-target="#heroCarousel"
           data-bs-slide="next"
+          aria-label="Следующий слайд"
         >
           <span
             class="carousel-control-next-icon bi bi-chevron-right"
             aria-hidden="true"
           ></span>
-        </a>
+        </button>
       </div>
     </section>
     <!-- End Hero -->
@@ -536,40 +417,19 @@
             <div
               class="justify-content-md-center col-lg-3 col-md-6 col-sm-6 col-6"
             >
-              <div
-                style="
-                  border: 2px solid #ccc;
-                  border-radius: 10px;
-                  padding: 1%;
-                  margin-bottom: 10%;
-                  background-color: #f8f9fa;
-                  color: #660c00;
-                "
-              >
-                <p></p>
-                <div class="h1" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></div>
+              <div class="skills-card">
+<div class="h1" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></div>
                 <h2 class="display-4 counter" data-target="11000">0</h2>
                 <p>
                   <strong>Выданных<br />сертификатов<br />соответствия</strong>
                 </p>
-                <p></p>
-              </div>
+</div>
             </div>
             <div
               class="justify-content-md-center col-lg-3 col-md-6 col-sm-6 col-6"
             >
-              <div
-                style="
-                  border: 2px solid #ccc;
-                  border-radius: 10px;
-                  padding: 1%;
-                  margin-bottom: 10%;
-                  background-color: #f8f9fa;
-                  color: #660c00;
-                "
-              >
-                <p></p>
-                <div class="h1" aria-hidden="true"><i class="bi bi-clipboard2-check"></i></div>
+              <div class="skills-card">
+<div class="h1" aria-hidden="true"><i class="bi bi-clipboard2-check"></i></div>
                 <h2 class="display-4 counter" data-target="99000">0</h2>
                 <p>
                   <strong>Проведенных<br />испытаний<br />&nbsp;</strong>
@@ -579,18 +439,8 @@
             <div
               class="justify-content-md-center col-lg-3 col-md-6 col-sm-6 col-6"
             >
-              <div
-                style="
-                  border: 2px solid #ccc;
-                  border-radius: 10px;
-                  padding: 1%;
-                  margin-bottom: 10%;
-                  background-color: #f8f9fa;
-                  color: #660c00;
-                "
-              >
-                <p></p>
-                <div class="h1" aria-hidden="true"><i class="bi bi-file-earmark-medical"></i></div>
+              <div class="skills-card">
+<div class="h1" aria-hidden="true"><i class="bi bi-file-earmark-medical"></i></div>
                 <h2 class="display-4 counter" data-target="8500">0</h2>
                 <p>
                   <strong
@@ -603,18 +453,8 @@
             <div
               class="justify-content-md-center col-lg-3 col-md-6 col-sm-6 col-6"
             >
-              <div
-                style="
-                  border: 2px solid #ccc;
-                  border-radius: 10px;
-                  padding: 1%;
-                  margin-bottom: 10%ж;
-                  background-color: #f8f9fa;
-                  color: #660c00;
-                "
-              >
-                <p></p>
-                <div class="h1" aria-hidden="true"><i class="bi bi-file-earmark-check"></i></div>
+              <div class="skills-card">
+<div class="h1" aria-hidden="true"><i class="bi bi-file-earmark-check"></i></div>
                 <h2 class="display-4 counter" data-target="2550">0</h2>
                 <p>
                   <strong
@@ -625,61 +465,7 @@
             </div>
           </div>
 
-          <script>
-            function animateCounters(entries, observer) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  var counters = entry.target.querySelectorAll(".counter");
-                  var duration = 500; // Increase the duration for a longer animation
-
-                  counters.forEach(function (counter) {
-                    var target = parseInt(counter.getAttribute("data-target"));
-                    var count = 0;
-                    var increment = target / (duration / 50); // Update the counter every 50 milliseconds
-
-                    var timer = setInterval(function () {
-                      count += increment;
-                      counter.innerText = Math.floor(count)
-                        .toLocaleString("en-US", {
-                          useGrouping: true,
-                          minimumFractionDigits: 0,
-                          maximumFractionDigits: 0,
-                        })
-                        .replace(/,/g, " ");
-
-                      if (count >= target) {
-                        if (target === 23) {
-                          counter.innerText = target; // No "+" sign for target value 23
-                        } else {
-                          counter.innerText =
-                            target
-                              .toLocaleString("en-US", {
-                                useGrouping: true,
-                                minimumFractionDigits: 0,
-                                maximumFractionDigits: 0,
-                              })
-                              .replace(/,/g, " ") + "+"; // Add "+" sign for other targets
-                        }
-                        clearInterval(timer);
-                      }
-                    }, 50);
-                  });
-
-                  observer.unobserve(entry.target);
-                }
-              });
-            }
-
-            var section = document.querySelector(".row.skills-content");
-            var options = {
-              root: null,
-              rootMargin: "0px",
-              threshold: 0.5,
-            };
-            var observer = new IntersectionObserver(animateCounters, options);
-            observer.observe(section);
-          </script>
-        </div>
+</div>
       </section>
       <!-- End Our Skills Section -->
 
@@ -799,7 +585,7 @@
                       border-radius: 8px;
                       margin-bottom: 16px;
                     "
-                    onerror="this.style.display = 'none'"
+                    data-hide-on-error
                   />
                   <h4 style="margin-bottom: 12px">
                     <a
@@ -839,7 +625,7 @@
                       border-radius: 8px;
                       margin-bottom: 16px;
                     "
-                    onerror="this.style.display = 'none'"
+                    data-hide-on-error
                   />
                   <h4 style="margin-bottom: 12px">
                     <a
@@ -939,42 +725,37 @@
               <div class="footer-info">
                 <h4>РУП «Сертис»<br />РУП «Белстройцентр»</h4>
                 <p>
-                  Лейтенанта Рябцева, 39Л/1
-                  <br />
+                  Лейтенанта Рябцева, 39Л/1<br />
                   224701, Брест, Беларусь<br />
                   <br />
-                  <strong>Телефон/Факс:&nbsp;</strong
-                  ><a style="color: white" href="tel:+375162556868"
-                    >+375 162 556868</a
-                  ><br /><strong>Телефон/Факс:&nbsp;</strong
-                  ><a style="color: white" href="tel:+375162557474"
-                    >+375 162 557474</a
-                  ><br />
-                  <strong>Email:&nbsp;</strong
-                  ><a
-                    style="color: white"
-                    href="mailto:mail@sertis.by"
-                    >mail@sertis.by</a
-                  ><br />
+                  <strong>Телефон/Факс:&nbsp;</strong><a href="tel:+375162556868">+375 162 556868</a><br />
+                  <strong>Телефон/Факс:&nbsp;</strong><a href="tel:+375162557474">+375 162 557474</a><br />
+                  <strong>Email:&nbsp;</strong><a href="mailto:mail@sertis.by">mail@sertis.by</a><br />
                 </p>
                 <div class="social-links mt-3">
                   <a
                     href="https://t.me/sertis_by"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="telegram"
-                     aria-label="Telegram"><i class="bi bi-telegram"></i
+                    aria-label="Telegram"
+                    ><i class="bi bi-telegram"></i
                   ></a>
                   <a
                     href="https://www.facebook.com/pposertis"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="facebook"
-                     aria-label="Facebook"><i class="bi bi-facebook"></i
+                    aria-label="Facebook"
+                    ><i class="bi bi-facebook"></i
                   ></a>
                   <a
                     href="https://www.linkedin.com/company/sertisbrest"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="linkedin"
-                     aria-label="LinkedIn"><i class="bi bi-linkedin"></i
+                    aria-label="LinkedIn"
+                    ><i class="bi bi-linkedin"></i
                   ></a>
                 </div>
               </div>
@@ -984,17 +765,13 @@
               <div class="footer-info">
                 <h4>Банковские реквизиты</h4>
                 <p>
-                  р/с BY85BAPB30122026000110000000
-                  <br />
-                  в ОАО «Белагропромбанк», г. Минск
-                  <br />
+                  р/с BY85BAPB30122026000110000000<br />
+                  в ОАО «Белагропромбанк», г. Минск<br />
                   пр. Жукова, 3, БИК BAPBBY2X<br />
                   <br />
                   р/с BY65PJCB30125053911000000933<br />
-                  в ОАО «Приорбанк» ЦБУ 500 г. Брест
-                  <br />
+                  в ОАО «Приорбанк» ЦБУ 500 г. Брест<br />
                   б-р Шевченко 6/1, БИК PJCBBY2X<br />
-                  <br />
                 </p>
               </div>
             </div>
@@ -1032,31 +809,46 @@
                   <i class="bi bi-chevron-right"></i>
                   <a
                     href="https://president.gov.by"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Сайт Президента Республики Беларусь</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://www.pravo.by" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://www.pravo.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Национальный правовой портал</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://mas.gov.by/ru" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://mas.gov.by/ru"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Сайт Министерства архитектуры и строительства</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://holding.bsc.by" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://holding.bsc.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Белстройцентр-холдинг</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://bsc.by" target="_blank" rel="noopener noreferrer">Белстройцентр</a>
+                  <a
+                    href="https://bsc.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Белстройцентр</a
+                  >
                 </li>
               </ul>
             </div>
@@ -1066,16 +858,9 @@
 
       <div class="container">
         <div class="copyright">
-          &copy;<strong><span> Сертис</span></strong
-          >. 2023 - 2026
+          &copy;<strong><span> Сертис</span></strong>. 2023 - 2026
         </div>
-        <div class="credits">
-          <!-- All the links in the footer should remain intact. -->
-          <!-- You can delete the links only if you purchased the pro version. -->
-          <!-- Licensing information: https://bootstrapmade.com/license/ -->
-          <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/sailor-free-bootstrap-theme/ -->
-          <!-- Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> -->
-        </div>
+        <div class="credits"></div>
       </div>
     </footer>
     <!-- End Footer -->
@@ -1083,424 +868,16 @@
     <a
       href="#"
       class="back-to-top d-flex align-items-center justify-content-center"
-       aria-label="Наверх"><i class="bi bi-arrow-up-short"></i
+      aria-label="Наверх"
+      ><i class="bi bi-arrow-up-short"></i
     ></a>
 
     <!-- Vendor JS Files -->
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 
-    <!-- Template Main JS File -->
+    <!-- Site JS Files -->
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/search.js" defer></script>
-    <!-- <script src="https://app.embed.im/snow.js" defer></script> -->
-
-    <!------------------------------ Pop-up window  ------------------------------>
-
-    <!-- <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h4 class="modal-title" style="color:#556270" id="infoModalLabel">Изменение адреса</h4>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body" style="color:#556270">
-          <p>Уважаемые заказчики!<br>
-            Информируем Вас, что с 20.12.2023 предприятие<br>
-            РУП "Сертис" РУП "Белстройцентр" изменило своё местонахождение. Наш новый адрес:
-          <p>
-            Республика Беларусь,<br>224701, г. Брест, ул. Лейтенанта Рябцева, 39Л/1</p>
-          Изменился номер дома и индекс. Все остальные реквизиты остаются прежними. Это изменение никак не
-          повлияет на качество и сроки обслуживания. Просим Вас обратить внимание на эту информацию при дальнейшем
-          сотрудничестве.</p>
-          <div class="d-flex justify-content-end">
-            <button type="button" class="btn btn-danger" style="background-color: #660c00; border-color: #660c00;"><a
-                href="files/location_change.jpg" class="animate__animated animate__fadeInUp" style="color: white;"
-                target="_blank">Скачать уведомление</a></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#infoModal"
-    id="modalTriggerButton" style="display: none;"></button>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      // Check if modal should be shown today
-      if (!getCookie("modalShownToday")) {
-        // Show the modal
-        var modalTriggerButton = document.getElementById("modalTriggerButton");
-        var infoModal = new bootstrap.Modal(document.getElementById("infoModal"));
-        infoModal.show();
-
-        // Set the cookie to track that the modal has been shown today
-        setCookie("modalShownToday", true, 1);
-      }
-    });
-
-    // Function to get the value of a cookie
-    function getCookie(name) {
-      var cookies = document.cookie.split("; ");
-      for (var i = 0; i < cookies.length; i++) {
-        var cookie = cookies[i].split("=");
-        if (cookie[0] === name) {
-          return cookie[1];
-        }
-      }
-      return null;
-    }
-
-    // Function to set a cookie
-    function setCookie(name, value, days) {
-      var expires = "";
-      if (days) {
-        var date = new Date();
-        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-        expires = "; expires=" + date.toUTCString();
-      }
-      document.cookie = name + "=" + (value || "") + expires + "; path=/";
-    }
-  </script> -->
-    <!------------------------------ Pop-up window  ------------------------------>
-    <!-- Cookie Consent Banner -->
-    <!-- <script>
-      (function () {
-        // Немедленная функция для изоляции переменных
-
-        // Определяем, был ли сделан выбор пользователя ранее
-        function hasUserMadeChoice() {
-          // Проверяем localStorage
-          try {
-            if (localStorage.getItem("cookieConsentMade") === "true") {
-              return true;
-            }
-          } catch (e) {
-            console.warn("Ошибка доступа к localStorage:", e);
-          }
-
-          // Проверяем cookie
-          return document.cookie.split(";").some((item) => {
-            return item.trim().startsWith("cookieConsentMade=true");
-          });
-        }
-
-        // Функция для сохранения выбора пользователя
-        function saveUserChoice(choice) {
-          // Сохраняем в localStorage
-          try {
-            localStorage.setItem("cookieConsentMade", "true");
-            localStorage.setItem("cookieConsentChoice", choice);
-          } catch (e) {
-            console.warn("LocalStorage не доступен:", e);
-          }
-
-          // Сохраняем как cookie с явной областью видимости для всего домена
-          const date = new Date();
-          date.setTime(date.getTime() + 365 * 24 * 60 * 60 * 1000); // 1 год
-          const expires = "expires=" + date.toUTCString();
-          const domain = window.location.hostname;
-
-          document.cookie = `cookieConsentMade=true; ${expires}; path=/; domain=${domain}; SameSite=Lax`;
-          document.cookie = `cookieConsentChoice=${choice}; ${expires}; path=/; domain=${domain}; SameSite=Lax`;
-        }
-
-        // Если пользователь уже сделал выбор, ничего не показываем
-        if (hasUserMadeChoice()) {
-          console.log("Пользователь уже сделал выбор о cookie");
-          return;
-        }
-
-        // Создаем и показываем элемент согласия cookie
-        function createConsentElement() {
-          if (document.getElementById("cookieConsentContainer")) {
-            return; // Баннер уже отображается
-          }
-
-          // Определение медиа-запроса для мобильных устройств
-          const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-          const element = document.createElement("div");
-          element.id = "cookieConsentContainer";
-          element.style.cssText = `
-      position: fixed; 
-      bottom: 0; 
-      left: 0; 
-      right: 0; 
-      background: #2f3640;
-      color: #fff; 
-      padding: 15px 20px; 
-      box-shadow: 0 -2px 15px rgba(0,0,0,0.1); 
-      z-index: 9999; 
-      font-family: Arial, sans-serif;
-    `;
-
-          // Стили кнопок в зависимости от устройства
-          const buttonsStyle = isMobile
-            ? `display: flex; flex-direction: column; gap: 10px; width: 100%;`
-            : `display: flex; gap: 12px;`;
-
-          // Стили для контейнера с общим содержимым
-          const containerStyle = isMobile
-            ? `max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;`
-            : `max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px;`;
-
-          element.innerHTML = `
-      <div style="${containerStyle}">
-        <p style="margin: 0; font-size: 14px; line-height: 1.4;">Этот сайт использует файлы cookie для корректной работы.</p>
-        <div style="${buttonsStyle}">
-          <button id="acceptCookiesBtn" style="min-width: 120px; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; height: 40px; box-sizing: border-box; background: #660c00; color: white;">Принять</button>
-          <button id="declineCookiesBtn" style="min-width: 120px; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; height: 40px; box-sizing: border-box; background: #6c757d; color: white;">Отказаться</button>
-        </div>
-      </div>
-    `;
-
-          document.body.appendChild(element);
-
-          // Добавляем обработчики событий
-          document
-            .getElementById("acceptCookiesBtn")
-            .addEventListener("click", function () {
-              saveUserChoice("accepted");
-              element.style.display = "none";
-            });
-
-          document
-            .getElementById("declineCookiesBtn")
-            .addEventListener("click", function () {
-              saveUserChoice("declined");
-              element.style.display = "none";
-            });
-        }
-
-        // Ждем, пока DOM будет полностью загружен
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", createConsentElement);
-        } else {
-          createConsentElement();
-        }
-
-        // Добавляем обработчик изменения размера окна для адаптивности
-        window.addEventListener("resize", function () {
-          // Удаляем старый баннер, если он есть
-          const oldBanner = document.getElementById("cookieConsentContainer");
-          if (oldBanner && hasUserMadeChoice() === false) {
-            oldBanner.remove();
-            createConsentElement();
-          }
-        });
-      })();
-    </script>
-
-    <script>
-      // Countdown Banner Script
-      (function () {
-        // Проверяем, был ли баннер закрыт ранее
-        function isBannerClosed() {
-          try {
-            return localStorage.getItem("countdownBannerClosed") === "true";
-          } catch (e) {
-            return false;
-          }
-        }
-
-        // Функция для закрытия баннера
-        window.closeCountdownBanner = function () {
-          const banner = document.getElementById("countdownBanner");
-          if (banner) {
-            banner.classList.add("hidden");
-            document.body.classList.remove("banner-visible");
-
-            // Сохраняем состояние на 24 часа
-            try {
-              localStorage.setItem("countdownBannerClosed", "true");
-              localStorage.setItem("bannerClosedTime", new Date().getTime());
-            } catch (e) {
-              console.warn("LocalStorage недоступен");
-            }
-          }
-        };
-
-        // Функция для вычисления оставшихся дней
-        function calculateDaysRemaining() {
-          const targetDate = new Date("2025-09-08");
-          targetDate.setHours(0, 0, 0, 0); // Устанавливаем начало дня
-
-          const currentDate = new Date();
-          currentDate.setHours(0, 0, 0, 0); // Устанавливаем начало текущего дня
-
-          const timeDiff = targetDate - currentDate;
-          const daysRemaining = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-          return daysRemaining;
-        }
-
-        // Функция для правильного склонения слова "день"
-        function getDaysWord(days) {
-          const lastDigit = days % 10;
-          const lastTwoDigits = days % 100;
-
-          if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
-            return "дней";
-          }
-
-          if (lastDigit === 1) {
-            return "день";
-          } else if (lastDigit >= 2 && lastDigit <= 4) {
-            return "дня";
-          } else {
-            return "дней";
-          }
-        }
-
-        // Функция для обновления счетчика
-        function updateCountdown() {
-          const countdownText = document.querySelector(".countdown-text");
-
-          if (countdownText) {
-            const days = calculateDaysRemaining();
-
-            if (days > 0) {
-              // Показываем обратный отсчет
-              countdownText.innerHTML = `До введения Технического регламента «О безопасности строительных материалов и изделий» ТР 2025/013/BY осталось <span id="daysCount">${days}</span> <span id="daysWord">${getDaysWord(
-                days
-              )}</span>`;
-
-              // Добавляем стили для выделения дней
-              const daysCountElement = document.getElementById("daysCount");
-              if (daysCountElement) {
-                daysCountElement.style.fontWeight = "bold";
-                daysCountElement.style.fontSize = "17px";
-                daysCountElement.style.color = "white";
-              }
-            } else if (days === 0) {
-              // 8 сентября - регламент вступил в силу
-              countdownText.innerHTML =
-                "Технический регламент «О безопасности строительных материалов и изделий» ТР 2025/013/BY вступил в действие";
-            } else {
-              // Дата прошла - скрываем баннер
-              closeCountdownBanner();
-            }
-          }
-        }
-
-        // Проверяем, прошло ли 24 часа с момента закрытия
-        function shouldShowBanner() {
-          if (!isBannerClosed()) return true;
-
-          try {
-            const closedTime = localStorage.getItem("bannerClosedTime");
-            if (!closedTime) return true;
-
-            const currentTime = new Date().getTime();
-            const timePassed = currentTime - parseInt(closedTime);
-            const twentyFourHours = 24 * 60 * 60 * 1000;
-
-            if (timePassed > twentyFourHours) {
-              localStorage.removeItem("countdownBannerClosed");
-              localStorage.removeItem("bannerClosedTime");
-              return true;
-            }
-          } catch (e) {
-            return true;
-          }
-
-          return false;
-        }
-
-        // Инициализация при загрузке страницы
-        function initCountdownBanner() {
-          const banner = document.getElementById("countdownBanner");
-
-          if (banner && shouldShowBanner()) {
-            const days = calculateDaysRemaining();
-
-            // Показываем баннер если дата еще не прошла или это день вступления в силу
-            if (days >= 0) {
-              document.body.classList.add("banner-visible");
-              updateCountdown();
-
-              // Обновляем счетчик каждую минуту
-              setInterval(updateCountdown, 60000);
-            } else {
-              banner.classList.add("hidden");
-            }
-          } else if (banner) {
-            banner.classList.add("hidden");
-          }
-        }
-
-        // Запускаем инициализацию
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", initCountdownBanner);
-        } else {
-          initCountdownBanner();
-        }
-      })();
-    </script> -->
-  
-    <!-- ====== СКРИПТ ПЕРЕКЛЮЧАТЕЛЯ ЯЗЫКА ====== -->
-    <script>
-      function googleTranslateElementInit() {
-        new google.translate.TranslateElement(
-          { pageLanguage: "ru", includedLanguages: "be", autoDisplay: false },
-          "google_translate_element",
-        );
-      }
-      // Переводчик нужен только в белорусском режиме — иначе сторонний скрипт не грузим
-      (function () {
-        if (document.cookie.indexOf("googtrans=/ru/be") === -1) return;
-        if (document.getElementById("gt-script")) return;
-        var s = document.createElement("script");
-        s.id = "gt-script";
-        s.src =
-          "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-        s.async = true;
-        document.body.appendChild(s);
-      })();
-
-      function setCookie(name, value) {
-        document.cookie = name + "=" + value + "; path=/;";
-        document.cookie =
-          name + "=" + value + "; path=/; domain=" + location.hostname + ";";
-      }
-
-      function setLang(lang) {
-        if (lang === "ru") {
-          setCookie("googtrans", "");
-          document.cookie =
-            "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-          document.cookie =
-            "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" +
-            location.hostname + ";";
-          localStorage.setItem("sertis_lang", "ru");
-          location.reload();
-          return;
-        }
-        if (lang === "be") {
-          setCookie("googtrans", "/ru/be");
-          localStorage.setItem("sertis_lang", "be");
-          location.reload();
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        var btnRu = document.getElementById("btnRu");
-        var btnBe = document.getElementById("btnBe");
-        var isBe = document.cookie.indexOf("googtrans=/ru/be") !== -1;
-        if (isBe) {
-          btnRu.classList.remove("active");
-          btnRu.setAttribute("aria-pressed", "false");
-          btnBe.classList.add("active");
-          btnBe.setAttribute("aria-pressed", "true");
-        } else {
-          btnRu.classList.add("active");
-          btnRu.setAttribute("aria-pressed", "true");
-          btnBe.classList.remove("active");
-          btnBe.setAttribute("aria-pressed", "false");
-        }
-      });
-    </script>
-
-  <script src="assets/js/consent.js" defer></script>
-</body>
+    <script src="assets/js/consent.js" defer></script>
+  </body>
 </html>

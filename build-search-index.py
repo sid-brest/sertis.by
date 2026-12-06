@@ -29,6 +29,7 @@
 переведены при следующем запуске).
 """
 
+import html
 import json
 import os
 import re
@@ -80,14 +81,8 @@ WS_RE = re.compile(r"\s+")
 def strip_tags(fragment):
     """Разметка -> чистый текст (сущности разворачиваются, пробелы схлопываются)."""
     text = TAG_RE.sub(" ", fragment)
-    text = html_unescape(text)
+    text = html.unescape(text)
     return WS_RE.sub(" ", text).strip()
-
-
-def html_unescape(text):
-    import html as _html
-
-    return _html.unescape(text)
 
 
 def text_blocks(fragment):
@@ -262,9 +257,11 @@ def load_be_cache():
 
 
 def save_be_cache(cache):
-    with open(BE_CACHE_PATH, "w", encoding="utf-8", newline="\n") as fh:
+    tmp = BE_CACHE_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(cache, fh, ensure_ascii=False, separators=(",", ":"),
                   sort_keys=True)
+    os.replace(tmp, BE_CACHE_PATH)
 
 
 # ---------------------------------------------------------------------------
@@ -342,8 +339,10 @@ def main():
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "pages": pages,
         }
-        with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        tmp = OUT_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, OUT_PATH)
 
     if translator is not None:
         dropped = translator.prune_cache()

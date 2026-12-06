@@ -23,16 +23,11 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://mc.yandex.ru https://mc.yandex.com https://www.gstatic.com https://www.google.com https://translate.googleapis.com; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com; frame-src https://yandex.ru https://translate.google.com https://translate.googleapis.com https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
     />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <script type="text/javascript">
-      if (location.protocol === "http:") {
-        location.protocol = "https:";
-      }
-    </script>
-
-    <meta name="yandex-verification" content="66f652a97dbe60de" />
+<meta name="yandex-verification" content="66f652a97dbe60de" />
     <meta name="yandex-verification" content="8857518120a69631" />
 
     <!-- Favicons -->
@@ -43,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..700;1,300..700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
 
@@ -53,7 +48,7 @@
       rel="stylesheet"
     />
     <link
-      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
+      href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css"
       rel="stylesheet"
     />
 
@@ -61,100 +56,13 @@
     <link href="assets/css/style.css" rel="stylesheet" />
     <link href="assets/css/search.css" rel="stylesheet" />
 
-    <!-- Custom styles for second logo -->
-    <style>
-      .logo-2026 {
-        margin-left: 15px;
-        height: auto;
-        max-height: 60px;
-        border-radius: 8px;
-        object-fit: contain;
-      }
-
-      .logos-container {
-        display: flex;
-        align-items: center;
-      }
-
-      @media (max-width: 768px) {
-        .logo-2026 {
-          max-height: 45px;
-          margin-left: 10px;
-        }
-      }
-
-      /* ====== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====== */
-      .lang-switcher {
-        display: inline-flex;
-        align-items: center;
-        border: 1.5px solid rgba(102, 12, 0, 0.35);
-        border-radius: 4px;
-        overflow: hidden;
-        margin-left: 14px;
-        flex-shrink: 0;
-        height: 32px;
-      }
-      .lang-switcher__btn {
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        font-family: "Open Sans", sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        padding: 0 10px;
-        height: 100%;
-        color: #556270;
-        transition:
-          background 0.18s,
-          color 0.18s;
-        line-height: 1;
-        text-transform: uppercase;
-      }
-      .lang-switcher__btn:hover {
-        background: rgba(102, 12, 0, 0.08);
-        color: #660c00;
-      }
-      .lang-switcher__btn.active {
-        background: #660c00;
-        color: #fff;
-      }
-      .lang-switcher__divider {
-        width: 1px;
-        height: 18px;
-        background: rgba(102, 12, 0, 0.3);
-        flex-shrink: 0;
-      }
-
-      /* Прячем всё лишнее от Google Translate */
-      .goog-te-banner-frame,
-      .goog-te-menu-frame {
-        display: none !important;
-      }
-      body {
-        top: 0 !important;
-      }
-      .skiptranslate {
-        visibility: hidden;
-        height: 0 !important;
-        overflow: hidden;
-      }
-      #google_translate_element {
-        position: absolute;
-        left: -9999px;
-        top: -9999px;
-        visibility: hidden;
-      }
-    </style>
-  </head>
+</head>
 
   <body>
     <!-- ======= Header ======= -->
     <header id="header" class="fixed-top d-flex align-items-center">
       <div class="container d-flex align-items-center">
-        <!-- <h1 class="logo me-auto"><a href="index.html">Сертис</a></h1> -->
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <div class="logos-container me-auto">
+<div class="logos-container me-auto">
           <a href="index.html" class="logo"
             ><img src="assets/img/logo.png" alt="Сертис — на главную" class="img-fluid"
           /></a>
@@ -262,10 +170,10 @@
             <li><a href="blog.html">Новости</a></li>
             <li><a href="contact.html">Контакты</a></li>
             <li class="dropdown">
-              <a href="#" class="getstarted" onclick="toggleMenu(event)">
+              <a href="#" class="getstarted" data-contact-toggle aria-haspopup="true" aria-expanded="false" aria-controls="options-menu">
                 <span>Связь с нами</span>
               </a>
-              <ul id="options-menu" style="display: none">
+              <ul id="options-menu">
                 <li>
                   <a href="tel:+375162556868">Позвонить</a>
                 </li>
@@ -292,24 +200,7 @@
                 </li>
               </ul>
             </li>
-            <script>
-              function toggleMenu(event) {
-                event.preventDefault();
-                const menu = document.getElementById("options-menu");
-                menu.style.display =
-                  menu.style.display === "none" ? "block" : "none";
-              }
-
-              // Close the menu if clicking outside of it
-              document.addEventListener("click", function (event) {
-                const menu = document.getElementById("options-menu");
-                const target = event.target;
-                if (target.closest(".dropdown") === null) {
-                  menu.style.display = "none";
-                }
-              });
-            </script>
-          </ul>
+</ul>
 
           <i class="bi bi-list mobile-nav-toggle" role="button" tabindex="0" aria-label="Меню" aria-controls="navbar" aria-expanded="false"></i>
         </nav>
@@ -321,6 +212,8 @@
           id="headerSearchBtn"
           aria-label="Поиск по сайту"
           title="Поиск по сайту (Ctrl+K)"
+          aria-expanded="false"
+          aria-controls="searchModal"
         >
           <i class="bi bi-search" aria-hidden="true"></i>
         </button>
@@ -335,7 +228,6 @@
           <button
             class="lang-switcher__btn active"
             id="btnRu"
-            onclick="setLang('ru')"
             aria-pressed="true"
             title="Русский язык"
            type="button">
@@ -345,7 +237,6 @@
           <button
             class="lang-switcher__btn"
             id="btnBe"
-            onclick="setLang('be')"
             aria-pressed="false"
             title="Беларуская мова"
            type="button">
@@ -801,29 +692,7 @@
 
             <div class="col-lg-4">
               <div class="sidebar">
-                <!-- <h3 class="sidebar-title">Search</h3>
-                <div class="sidebar-item search-form">
-                  <form action="">
-                    <input type="text">
-                    <button type="submit"><i class="bi bi-search"></i></button>
-                  </form>
-                </div> -->
-                <!-- End sidebar search formn-->
-
-                <!-- <h3 class="sidebar-title">Categories</h3>
-                <div class="sidebar-item categories">
-                  <ul>
-                    <li><a href="#">General <span>(25)</span></a></li>
-                    <li><a href="#">Lifestyle <span>(12)</span></a></li>
-                    <li><a href="#">Travel <span>(5)</span></a></li>
-                    <li><a href="#">Design <span>(22)</span></a></li>
-                    <li><a href="#">Creative <span>(8)</span></a></li>
-                    <li><a href="#">Educaion <span>(14)</span></a></li>
-                  </ul>
-                </div> -->
-                <!-- End sidebar categories-->
-
-                <h3 class="sidebar-title">Последние публикации</h3>
+<h3 class="sidebar-title">Последние публикации</h3>
                 <div class="sidebar-item recent-posts">
                   <div class="post-item clearfix">
                     <img loading="lazy" decoding="async" src="assets/img/blog/blog-80.webp" alt="" />
@@ -937,40 +806,37 @@
               <div class="footer-info">
                 <h4>РУП «Сертис»<br />РУП «Белстройцентр»</h4>
                 <p>
-                  Лейтенанта Рябцева, 39Л/1
-                  <br />
+                  Лейтенанта Рябцева, 39Л/1<br />
                   224701, Брест, Беларусь<br />
                   <br />
-                  <strong>Телефон/Факс:&nbsp;</strong
-                  ><a style="color: white" href="tel:+375162556868"
-                    >+375 162 556868</a
-                  ><br /><strong>Телефон/Факс:&nbsp;</strong
-                  ><a style="color: white" href="tel:+375162557474"
-                    >+375 162 557474</a
-                  ><br />
-                  <strong>Email:&nbsp;</strong
-                  ><a style="color: white" href="mailto:mail@sertis.by"
-                    >mail@sertis.by</a
-                  ><br />
+                  <strong>Телефон/Факс:&nbsp;</strong><a href="tel:+375162556868">+375 162 556868</a><br />
+                  <strong>Телефон/Факс:&nbsp;</strong><a href="tel:+375162557474">+375 162 557474</a><br />
+                  <strong>Email:&nbsp;</strong><a href="mailto:mail@sertis.by">mail@sertis.by</a><br />
                 </p>
                 <div class="social-links mt-3">
                   <a
                     href="https://t.me/sertis_by"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="telegram"
-                     aria-label="Telegram"><i class="bi bi-telegram"></i
+                    aria-label="Telegram"
+                    ><i class="bi bi-telegram"></i
                   ></a>
                   <a
                     href="https://www.facebook.com/pposertis"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="facebook"
-                     aria-label="Facebook"><i class="bi bi-facebook"></i
+                    aria-label="Facebook"
+                    ><i class="bi bi-facebook"></i
                   ></a>
                   <a
                     href="https://www.linkedin.com/company/sertisbrest"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="linkedin"
-                     aria-label="LinkedIn"><i class="bi bi-linkedin"></i
+                    aria-label="LinkedIn"
+                    ><i class="bi bi-linkedin"></i
                   ></a>
                 </div>
               </div>
@@ -980,17 +846,13 @@
               <div class="footer-info">
                 <h4>Банковские реквизиты</h4>
                 <p>
-                  р/с BY85BAPB30122026000110000000
-                  <br />
-                  в ОАО «Белагропромбанк», г. Минск
-                  <br />
+                  р/с BY85BAPB30122026000110000000<br />
+                  в ОАО «Белагропромбанк», г. Минск<br />
                   пр. Жукова, 3, БИК BAPBBY2X<br />
                   <br />
                   р/с BY65PJCB30125053911000000933<br />
-                  в ОАО «Приорбанк» ЦБУ 500 г. Брест
-                  <br />
+                  в ОАО «Приорбанк» ЦБУ 500 г. Брест<br />
                   б-р Шевченко 6/1, БИК PJCBBY2X<br />
-                  <br />
                 </p>
               </div>
             </div>
@@ -1026,31 +888,48 @@
               <ul>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://president.gov.by" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://president.gov.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Сайт Президента Республики Беларусь</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://www.pravo.by" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://www.pravo.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Национальный правовой портал</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://mas.gov.by/ru" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://mas.gov.by/ru"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Сайт Министерства архитектуры и строительства</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://holding.bsc.by" target="_blank" rel="noopener noreferrer"
+                  <a
+                    href="https://holding.bsc.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >Белстройцентр-холдинг</a
                   >
                 </li>
                 <li>
                   <i class="bi bi-chevron-right"></i>
-                  <a href="https://bsc.by" target="_blank" rel="noopener noreferrer">Белстройцентр</a>
+                  <a
+                    href="https://bsc.by"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Белстройцентр</a
+                  >
                 </li>
               </ul>
             </div>
@@ -1060,89 +939,26 @@
 
       <div class="container">
         <div class="copyright">
-          &copy;<strong><span> Сертис</span></strong
-          >. 2023 - 2026
+          &copy;<strong><span> Сертис</span></strong>. 2023 - 2026
         </div>
         <div class="credits"></div>
       </div>
-
-      <a
-        href="#"
-        class="back-to-top d-flex align-items-center justify-content-center"
-         aria-label="Наверх"><i class="bi bi-arrow-up-short"></i
-      ></a>
-
-      <!-- Vendor JS Files -->
-      <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-
-      <!-- Template Main JS File -->
-      <script src="assets/js/main.js" defer></script>
-      <script src="assets/js/search.js" defer></script>
     </footer>
+    <!-- End Footer -->
 
-    <!-- ====== СКРИПТ ПЕРЕКЛЮЧАТЕЛЯ ЯЗЫКА ====== -->
-    <script>
-      function googleTranslateElementInit() {
-        new google.translate.TranslateElement(
-          { pageLanguage: "ru", includedLanguages: "be", autoDisplay: false },
-          "google_translate_element",
-        );
-      }
-      // Переводчик нужен только в белорусском режиме — иначе сторонний скрипт не грузим
-      (function () {
-        if (document.cookie.indexOf("googtrans=/ru/be") === -1) return;
-        if (document.getElementById("gt-script")) return;
-        var s = document.createElement("script");
-        s.id = "gt-script";
-        s.src =
-          "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-        s.async = true;
-        document.body.appendChild(s);
-      })();
+    <a
+      href="#"
+      class="back-to-top d-flex align-items-center justify-content-center"
+      aria-label="Наверх"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
 
-      function setCookie(name, value) {
-        document.cookie = name + "=" + value + "; path=/;";
-        document.cookie =
-          name + "=" + value + "; path=/; domain=" + location.hostname + ";";
-      }
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 
-      function setLang(lang) {
-        if (lang === "ru") {
-          setCookie("googtrans", "");
-          document.cookie =
-            "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-          document.cookie =
-            "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" +
-            location.hostname +
-            ";";
-          localStorage.setItem("sertis_lang", "ru");
-          location.reload();
-          return;
-        }
-        if (lang === "be") {
-          setCookie("googtrans", "/ru/be");
-          localStorage.setItem("sertis_lang", "be");
-          location.reload();
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        var btnRu = document.getElementById("btnRu");
-        var btnBe = document.getElementById("btnBe");
-        var isBe = document.cookie.indexOf("googtrans=/ru/be") !== -1;
-        if (isBe) {
-          btnRu.classList.remove("active");
-          btnRu.setAttribute("aria-pressed", "false");
-          btnBe.classList.add("active");
-          btnBe.setAttribute("aria-pressed", "true");
-        } else {
-          btnRu.classList.add("active");
-          btnRu.setAttribute("aria-pressed", "true");
-          btnBe.classList.remove("active");
-          btnBe.setAttribute("aria-pressed", "false");
-        }
-      });
-    </script>
+    <!-- Site JS Files -->
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/search.js" defer></script>
     <script src="assets/js/consent.js" defer></script>
   </body>
 </html>

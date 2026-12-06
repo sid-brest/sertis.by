@@ -19,10 +19,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 ANCHOR_LANG = "<!-- ====== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====== -->"
 ANCHOR_CSS = '<link href="assets/css/style.css" rel="stylesheet" />'
-ANCHOR_JS = '<script src="assets/js/main.js"></script>'
+ANCHOR_JS_LIST = (
+    '<script src="assets/js/main.js" defer></script>',
+    '<script src="assets/js/main.js"></script>',
+)
 
 SEARCH_LINK = '<link href="assets/css/search.css" rel="stylesheet" />'
-SEARCH_SCRIPT = '<script src="assets/js/search.js"></script>'
+SEARCH_SCRIPT = '<script src="assets/js/search.js" defer></script>'
 
 
 def process(path):
@@ -52,12 +55,18 @@ def process(path):
     )
 
     # 2. search.js сразу после main.js
-    idx = text.find(ANCHOR_JS)
+    idx = -1
+    matched_js = ""
+    for candidate in ANCHOR_JS_LIST:
+        idx = text.find(candidate)
+        if idx >= 0:
+            matched_js = candidate
+            break
     if idx < 0:
         return "FAIL: main.js anchor not found"
     line_start = text.rfind("\n", 0, idx) + 1
     indent = text[line_start:idx]
-    insert_at = idx + len(ANCHOR_JS)
+    insert_at = idx + len(matched_js)
     text = (
         text[:insert_at]
         + eol

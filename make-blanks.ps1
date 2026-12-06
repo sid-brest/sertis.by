@@ -1,6 +1,6 @@
-# Создание пустых бланков (форм) на основе образцов заполнения
+﻿# Создание пустых бланков (форм) на основе образцов заполнения
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\isidb\Documents\GitHub\sertis.by\files'
+$root = Join-Path $PSScriptRoot 'files'
 
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false

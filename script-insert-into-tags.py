@@ -1,7 +1,7 @@
 import os
 
 # Определяем путь к папке и индикаторы для вставки
-folder_path = "./"
+folder_path = os.path.dirname(os.path.abspath(__file__))
 start_marker = "</footer>"
 end_marker = "</body>"
 

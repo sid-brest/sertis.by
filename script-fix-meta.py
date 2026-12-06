@@ -14,7 +14,7 @@ import re
 import subprocess
 from datetime import date
 
-ROOT = r'C:\Users\isidb\Documents\GitHub\sertis.by'
+ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://sertis.by/'
 
 DESC = {
@@ -103,7 +103,7 @@ NOINDEX = {'401.shtml', '403.shtml', '404.shtml', '500.shtml'}
 
 # Новостные страницы (blog*.html): общий description для всех, title и
 # canonical не меняем — состав и порядок новостей меняются при публикациях.
-SKIP = {'blog.html'} | {'blog%d.html' % i for i in range(1, 8)}
+BLOG_PAGE_RE = re.compile(r'^blog\d*\.html$')
 BLOG_DESC = ('Новости РУП «Сертис» РУП «Белстройцентр»: семинары, спортивные '
              'и патриотические мероприятия, изменения в работе органа по '
              'сертификации.')
@@ -144,7 +144,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, '*.html')) +
     eol = '\r\n' if '\r\n' in data else '\n'
     orig = data
 
-    if name in SKIP:
+    if BLOG_PAGE_RE.match(name):
         # новости: только общее описание, без canonical и без смены title
         if not 50 <= len(BLOG_DESC) <= 160:
             warnings.append('%s: длина blog-description %d' % (name, len(BLOG_DESC)))

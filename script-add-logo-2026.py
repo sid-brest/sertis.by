@@ -1,7 +1,7 @@
 import os
 
 # Определяем путь к папке и маркер для замены
-folder_path = "./"
+folder_path = os.path.dirname(os.path.abspath(__file__))
 
 # Старый код, который нужно найти
 old_code = """        <!-- <h1 class="logo me-auto"><a href="index.html">Сертис</a></h1> -->

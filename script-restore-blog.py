@@ -12,8 +12,12 @@ import os
 import re
 import subprocess
 
-ROOT = r'C:\Users\isidb\Documents\GitHub\sertis.by'
-BLOGS = ['blog.html'] + ['blog%d.html' % i for i in range(1, 8)]
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BLOG_PAGE_RE = re.compile(r'^blog\d*\.html$')
+BLOGS = sorted(
+    (f for f in os.listdir(ROOT) if BLOG_PAGE_RE.match(f)),
+    key=lambda f: int(re.sub(r'\D', '', f) or 0),
+)
 BLOG_DESC = ('Новости РУП «Сертис» РУП «Белстройцентр»: семинары, спортивные '
              'и патриотические мероприятия, изменения в работе органа по '
              'сертификации.')
