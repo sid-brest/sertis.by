@@ -590,15 +590,18 @@ body {
 
 #hero .carousel-indicators button,
 #hero .carousel-indicators li {
+  box-sizing: border-box;
   list-style-type: none;
   cursor: pointer;
   background: #fff;
+  background-clip: content-box;
   overflow: hidden;
   border: 0;
-  padding: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50px;
+  padding: 6px;
+  margin: 0 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   opacity: 0.6;
   transition: 0.3s;
 }
@@ -607,6 +610,7 @@ body {
 #hero .carousel-indicators li.active {
   opacity: 1;
   background: var(--brand-primary);
+  background-clip: content-box;
 }
 
 #hero .btn-get-started {
@@ -884,6 +888,7 @@ section {
   font-size: 40px;
 }
 
+.services .icon-box h3,
 .services .icon-box h4 {
   margin-left: 70px;
   font-weight: 700;
@@ -891,6 +896,7 @@ section {
   font-size: 18px;
 }
 
+.services .icon-box h3 a,
 .services .icon-box h4 a {
   color: var(--brand-slate);
   transition: 0.3s;
@@ -902,6 +908,7 @@ section {
   font-size: 14px;
 }
 
+.services .icon-box:hover h3 a,
 .services .icon-box:hover h4 a {
   color: var(--brand-primary);
 }

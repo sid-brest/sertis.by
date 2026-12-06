@@ -34,6 +34,9 @@
     <link href="assets/img/favicon.png" rel="icon" />
     <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
 
+    <!-- Preload LCP hero image -->
+    <link rel="preload" as="image" href="assets/img/slide/slide-1.webp" fetchpriority="high" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,7 +67,7 @@
       <div class="container d-flex align-items-center">
         <div class="logos-container me-auto">
           <a href="index.html" class="logo"
-            ><img src="assets/img/logo.png" alt="Сертис — на главную" class="img-fluid"
+            ><img src="assets/img/logo.png" alt="Сертис — на главную" class="img-fluid" width="144" height="80"
           /></a>
           <!-- <img
             src="assets/img/Logo-2026.webp"
@@ -258,7 +261,7 @@
       >
         <div class="carousel-indicators" id="hero-carousel-indicators"></div>
 
-        <div class="carousel-inner" role="listbox">
+        <div class="carousel-inner">
           <!-- Slide 1 -->
           <div
             class="carousel-item active"
@@ -466,10 +469,9 @@
             <div class="col-md-6">
               <div class="icon-box">
                 <i class="bi bi-briefcase"></i>
-                <h4>
-                  <a class="pseudo-link">Высокая квалификация сотрудников</a
-                  >
-                </h4>
+                <h3>
+                  <a class="pseudo-link">Высокая квалификация сотрудников</a>
+                </h3>
                 <p>
                   Наш коллектив состоит из высококлассных специалистов с большим
                   опытом работы в данной сфере.
@@ -479,10 +481,9 @@
             <div class="col-md-6 mt-4 mt-md-0">
               <div class="icon-box">
                 <i class="bi bi-boombox"></i>
-                <h4>
-                  <a class="pseudo-link">Использование современного оборудования</a
-                  >
-                </h4>
+                <h3>
+                  <a class="pseudo-link">Использование современного оборудования</a>
+                </h3>
                 <p>
                   Мы используем новейшее высокотехнологичное испытательное
                   оборудование, что позволяет выполнять работы быстро и
@@ -493,10 +494,9 @@
             <div class="col-md-6 mt-4 mt-md-0">
               <div class="icon-box">
                 <i class="bi bi-stopwatch"></i>
-                <h4>
-                  <a class="pseudo-link">Оперативность выполнения услуг</a
-                  >
-                </h4>
+                <h3>
+                  <a class="pseudo-link">Оперативность выполнения услуг</a>
+                </h3>
                 <p>
                   Благодаря отлаженным процессам и профессионализму сотрудников,
                   мы оперативно выполняем поставленные задачи
@@ -506,10 +506,9 @@
             <div class="col-md-6 mt-4 mt-md-0">
               <div class="icon-box">
                 <i class="bi bi-person-gear"></i>
-                <h4>
-                  <a class="pseudo-link">Индивидуальный подход к каждому клиенту</a
-                  >
-                </h4>
+                <h3>
+                  <a class="pseudo-link">Индивидуальный подход к каждому клиенту</a>
+                </h3>
                 <p>
                   Мы проводим тщательный анализ целей, потребностей и пожеланий
                   клиента
@@ -519,10 +518,9 @@
             <div class="col-md-6 mt-4 mt-md-0">
               <div class="icon-box">
                 <i class="bi bi-people"></i>
-                <h4>
-                  <a class="pseudo-link">Полное сопровождение наших клиентов на всех этапах</a
-                  >
-                </h4>
+                <h3>
+                  <a class="pseudo-link">Полное сопровождение наших клиентов на всех этапах</a>
+                </h3>
                 <p>
                   Наши специалисты доходчиво объясняют каждый шаг, отвечают на
                   все вопросы и рассказывают обо всех деталях взаимодействия
@@ -532,7 +530,7 @@
             <div class="col-md-6 mt-4 mt-md-0">
               <div class="icon-box">
                 <i class="bi bi-tags"></i>
-                <h4><a class="pseudo-link">Доступные цены</a></h4>
+                <h3><a class="pseudo-link">Доступные цены</a></h3>
                 <p>
                   Благодаря оптимизации процессов, мы можем предложить
                   конкурентные цены при высоком качестве
@@ -564,8 +562,11 @@
                   <img loading="lazy" decoding="async"
                     src="assets/img/ideology-god-zhenshchiny.jpg"
                     alt="Год белорусской женщины 2026"
+                    width="400"
+                    height="144"
                     style="
                       width: 100%;
+                      height: auto;
                       max-height: 180px;
                       object-fit: cover;
                       border-radius: 8px;
@@ -573,13 +574,13 @@
                     "
                     data-hide-on-error
                   />
-                  <h4 style="margin-bottom: 12px">
+                  <h3 class="h4" style="margin-bottom: 12px">
                     <a
                       href="https://pravo.by/document/?guid=12551&p0=P32600001"
                       target="_blank" rel="noopener noreferrer"
                       >Год белорусской женщины</a
                     >
-                  </h4>
+                  </h3>
                   <p>
                     2026 год в Беларуси объявлен Годом белорусской женщины —
                     признание особой роли женщин в развитии страны.
@@ -604,8 +605,11 @@
                   <img loading="lazy" decoding="async"
                     src="assets/img/ideology-pyatiletka.jpg"
                     alt="Пятилетка качества"
+                    width="1012"
+                    height="342"
                     style="
                       width: 100%;
+                      height: auto;
                       max-height: 180px;
                       object-fit: cover;
                       border-radius: 8px;
@@ -613,13 +617,13 @@
                     "
                     data-hide-on-error
                   />
-                  <h4 style="margin-bottom: 12px">
+                  <h3 class="h4" style="margin-bottom: 12px">
                     <a
                       href="https://pravo.by/document/?guid=12551&p0=P32500031"
                       target="_blank" rel="noopener noreferrer"
                       >Пятилетка качества</a
                     >
-                  </h4>
+                  </h3>
                   <p>
                     Государственная программа социально-экономического развития
                     Республики Беларусь на 2025–2029 годы.
@@ -641,6 +645,8 @@
             >
               <img loading="lazy" decoding="async"
                 src="assets/img/clients/client-1.webp"
+                width="400"
+                height="124"
                 class="img-fluid"
                 alt="Санта"
               />
@@ -651,6 +657,8 @@
             >
               <img loading="lazy" decoding="async"
                 src="assets/img/clients/client-2.webp"
+                width="200"
+                height="180"
                 class="img-fluid"
                 alt="Диском"
               />
@@ -661,6 +669,8 @@
             >
               <img loading="lazy" decoding="async"
                 src="assets/img/clients/client-3.webp"
+                width="200"
+                height="200"
                 class="img-fluid"
                 alt="Брестжилстрой"
               />
@@ -671,6 +681,8 @@
             >
               <img loading="lazy" decoding="async"
                 src="assets/img/clients/client-4.webp"
+                width="200"
+                height="120"
                 class="img-fluid"
                 alt="Савушкин продукт"
               />
@@ -681,6 +693,8 @@
             >
               <img loading="lazy" decoding="async"
                 src="assets/img/clients/client-5.webp"
+                width="193"
+                height="200"
                 class="img-fluid"
                 alt="БрестОблУкс"
               />
@@ -691,6 +705,8 @@
             >
               <img loading="lazy" decoding="async"
                 src="assets/img/clients/client-6.webp"
+                width="200"
+                height="200"
                 class="img-fluid"
                 alt="Полесьежилстрой"
               />
