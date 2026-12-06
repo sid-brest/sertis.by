@@ -63,7 +63,6 @@
 
   const initLanguage = () => {
     const be = isBeMode();
-    document.documentElement.lang = be ? "be" : "ru";
 
     const btnRu = document.getElementById("btnRu");
     const btnBe = document.getElementById("btnBe");

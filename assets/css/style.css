@@ -810,10 +810,36 @@ section {
 .skills-card {
   border: 2px solid #ccc;
   border-radius: 10px;
-  padding: 16px 8px;
-  margin-bottom: 10%;
+  padding: 20px 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-color: #f8f9fa;
   color: var(--brand-primary);
+}
+
+.skills-card p {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (max-width: 575.98px) {
+  .skills-card {
+    padding: 14px 6px;
+  }
+
+  .skills-card .counter {
+    font-size: clamp(1.5rem, 6.5vw, 2.25rem);
+  }
+
+  .skills-card p {
+    font-size: clamp(11px, 3.2vw, 14px);
+    line-height: 1.3;
+  }
 }
 
 /*--------------------------------------------------------------
