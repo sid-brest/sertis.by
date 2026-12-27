@@ -40,6 +40,118 @@
     }
   };
 
+  /* ------------------------- Тема оформления (устройство / выбор пользователя) ------------------------- */
+  const THEME_KEY = "sertis_theme";
+
+  const readSavedTheme = () => {
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      if (stored === "dark" || stored === "light") return stored;
+    } catch {
+      /* localStorage недоступен — пробуем cookie */
+    }
+    const m = document.cookie.match(
+      /(?:^|;\s*)sertis_theme=(dark|light)(?:;|$)/
+    );
+    return m ? m[1] : null;
+  };
+
+  const saveTheme = (theme) => {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* остаётся cookie */
+    }
+    const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+    const tail = `; expires=${expires}` + cookieFlags();
+    document.cookie = `${THEME_KEY}=${theme}${tail}`;
+    if (!isLocalHost) {
+      document.cookie = `${THEME_KEY}=${theme}${tail}; domain=${location.hostname}`;
+    }
+  };
+
+  const getSystemTheme = () =>
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+
+  const initTheme = () => {
+    const be = isBeMode();
+    const labels = be
+      ? {
+          toDark: "Уключыць цёмную тэму",
+          toLight: "Уключыць светлую тэму",
+        }
+      : {
+          toDark: "Включить тёмную тему",
+          toLight: "Включить светлую тему",
+        };
+
+    let btn = document.getElementById("headerThemeBtn");
+    if (!btn) {
+      const anchor =
+        document.getElementById("headerSearchBtn") ||
+        document.getElementById("langSwitcher");
+      if (anchor && anchor.parentNode) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "headerThemeBtn";
+        btn.className = "header-theme-btn notranslate";
+        btn.setAttribute("translate", "no");
+        btn.innerHTML =
+          '<i class="bi bi-moon-stars theme-icon-moon" aria-hidden="true"></i>' +
+          '<i class="bi bi-sun theme-icon-sun" aria-hidden="true"></i>';
+        if (anchor.id === "headerSearchBtn") {
+          anchor.insertAdjacentElement("afterend", btn);
+        } else {
+          anchor.insertAdjacentElement("beforebegin", btn);
+        }
+      }
+    }
+
+    const applyTheme = (theme) => {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (btn) {
+        const isDark = theme === "dark";
+        const label = isDark ? labels.toLight : labels.toDark;
+        btn.setAttribute("aria-pressed", String(isDark));
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
+      }
+    };
+
+    const initial = readSavedTheme() || getSystemTheme();
+    applyTheme(initial);
+
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const current =
+          document.documentElement.getAttribute("data-theme") === "dark"
+            ? "dark"
+            : "light";
+        const next = current === "dark" ? "light" : "dark";
+        saveTheme(next);
+        applyTheme(next);
+      });
+    }
+
+    // Если пользователь ещё не выбирал тему вручную — реагируем на смену темы устройства
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemChange = (e) => {
+        if (!readSavedTheme()) {
+          applyTheme(e.matches ? "dark" : "light");
+        }
+      };
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", onSystemChange);
+      } else if (typeof mq.addListener === "function") {
+        mq.addListener(onSystemChange);
+      }
+    }
+  };
+
   /* ------------------------- Google Translate (только в BE-режиме) ------------------------- */
   window.googleTranslateElementInit = () => {
     if (window.google?.translate?.TranslateElement) {
@@ -343,6 +455,7 @@
 
   /* ------------------------- Запуск ------------------------- */
   const init = () => {
+    initTheme();
     initLanguage();
     initScrollUi();
     initNavigation();

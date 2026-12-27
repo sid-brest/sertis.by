@@ -1877,3 +1877,728 @@ a.doc-link > i[class*="bi-file-earmark"] {
     display: none !important;
   }
 }
+
+/*--------------------------------------------------------------
+# Переключатель темы в шапке
+--------------------------------------------------------------*/
+.header-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  width: 34px;
+  padding: 0;
+  margin-left: 10px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid rgba(102, 12, 0, 0.35);
+  border-radius: 4px;
+  color: var(--brand-slate);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.header-theme-btn:hover,
+.header-theme-btn:focus-visible {
+  background: rgba(102, 12, 0, 0.08);
+  border-color: rgba(102, 12, 0, 0.6);
+  color: var(--brand-primary);
+}
+
+.header-theme-btn:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+.header-theme-btn .theme-icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .header-theme-btn .theme-icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .header-theme-btn .theme-icon-sun {
+  display: inline-block;
+}
+
+/* Логотип никогда не сжимается в гибкой шапке */
+.logos-container {
+  flex-shrink: 0;
+}
+
+/* Компактные отступы шапки на средних экранах (992px–1199px), чтобы логотип и кнопки не теснились */
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .navbar a,
+  .navbar a:focus {
+    padding: 10px 0 10px 16px;
+    font-size: 14px;
+  }
+
+  .navbar .getstarted,
+  .navbar .getstarted:focus {
+    padding: 7px 16px;
+    margin-left: 16px;
+  }
+
+  .header-search-btn,
+  .header-theme-btn,
+  .lang-switcher {
+    margin-left: 8px;
+  }
+}
+
+/* Компактная раскладка кнопок в шапке на узких экранах */
+@media (max-width: 575.98px) {
+  #header {
+    padding: 14px 0;
+  }
+
+  #header .logo img {
+    max-height: 32px;
+  }
+
+  .header-search-btn,
+  .header-theme-btn,
+  .lang-switcher {
+    margin-left: 8px;
+  }
+
+  .lang-switcher__btn {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Тёмная тема (официальная графитово-бордовая палитра)
+--------------------------------------------------------------*/
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    background-color: #12161c;
+    color: #e6ebf2;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #12161c;
+  --bg-surface: #1a2029;
+  --bg-surface-alt: #222a36;
+  --bg-hover: #2a3444;
+  --border-subtle: #2b3442;
+  --border-strong: #3a4658;
+  --text-primary: #e6ebf2;
+  --text-heading: #f1f5f9;
+  --text-secondary: #b4bfd0;
+  --text-muted: #8d9bad;
+  --brand-accent: #e5735d;
+  --brand-accent-hover: #f29583;
+  --brand-solid: #941e0e;
+  --brand-solid-hover: #b02714;
+  --brand-tint: rgba(229, 115, 93, 0.14);
+  --brand-border: rgba(229, 115, 93, 0.42);
+  /* Переменные Bootstrap 5 */
+  --bs-body-bg: #12161c;
+  --bs-body-color: #e6ebf2;
+  --bs-emphasis-color: #f1f5f9;
+  --bs-secondary-color: #b4bfd0;
+  --bs-border-color: #2b3442;
+  --bs-link-color: #e5735d;
+  --bs-link-hover-color: #f29583;
+  --bs-table-color: #e6ebf2;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: #2b3442;
+  --bs-table-striped-color: #e6ebf2;
+  --bs-table-striped-bg: #222a36;
+  --bs-table-hover-color: #f1f5f9;
+  --bs-table-hover-bg: #2a3444;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] a {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] a:hover {
+  color: var(--brand-accent-hover);
+}
+
+html[data-theme="dark"] .back-to-top {
+  background: var(--brand-solid);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .back-to-top:hover {
+  background: var(--brand-solid-hover);
+}
+
+/* --- Шапка и навигация --- */
+html[data-theme="dark"] #header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] #header.header-scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] #header .logo img {
+  filter: brightness(0) invert(0.95);
+}
+
+html[data-theme="dark"] .navbar a,
+html[data-theme="dark"] .navbar a:focus {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .navbar a:hover,
+html[data-theme="dark"] .navbar .active,
+html[data-theme="dark"] .navbar .active:focus,
+html[data-theme="dark"] .navbar li:hover > a {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .navbar .getstarted,
+html[data-theme="dark"] .navbar .getstarted:focus {
+  background: var(--brand-solid);
+  color: #fff;
+}
+
+html[data-theme="dark"] .navbar .getstarted:hover,
+html[data-theme="dark"] .navbar .getstarted:focus:hover {
+  background: var(--brand-solid-hover);
+  color: #fff;
+}
+
+html[data-theme="dark"] .navbar .dropdown ul {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .navbar .dropdown ul a {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .navbar .dropdown ul a:hover,
+html[data-theme="dark"] .navbar .dropdown ul .active:hover,
+html[data-theme="dark"] .navbar .dropdown ul li:hover > a {
+  color: var(--brand-accent);
+  background: var(--bg-surface-alt);
+}
+
+html[data-theme="dark"] .mobile-nav-toggle {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .navbar-mobile {
+  background: rgba(9, 12, 17, 0.88);
+}
+
+html[data-theme="dark"] .navbar-mobile ul {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] .navbar-mobile a,
+html[data-theme="dark"] .navbar-mobile a:focus {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .navbar-mobile a:hover,
+html[data-theme="dark"] .navbar-mobile .active,
+html[data-theme="dark"] .navbar-mobile li:hover > a {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .navbar-mobile .dropdown ul {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+/* Переключатель темы и языка в шапке */
+html[data-theme="dark"] .header-theme-btn {
+  border-color: var(--brand-border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .header-theme-btn:hover,
+html[data-theme="dark"] .header-theme-btn:focus-visible {
+  background: var(--brand-tint);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent-hover);
+}
+
+html[data-theme="dark"] .header-theme-btn:focus-visible {
+  outline-color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .lang-switcher {
+  border-color: var(--brand-border);
+}
+
+html[data-theme="dark"] .lang-switcher__btn {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .lang-switcher__btn:hover,
+html[data-theme="dark"] .lang-switcher__btn:focus-visible {
+  background: var(--brand-tint);
+  color: var(--brand-accent-hover);
+}
+
+html[data-theme="dark"] .lang-switcher__btn.active {
+  background: var(--brand-solid);
+  color: #fff;
+}
+
+html[data-theme="dark"] .lang-switcher__divider {
+  background: var(--brand-border);
+}
+
+/* --- Слайдер (Hero) --- */
+html[data-theme="dark"] #hero .carousel-item::before {
+  background-color: rgba(14, 18, 24, 0.68);
+}
+
+html[data-theme="dark"] #hero .btn-get-started {
+  background: var(--brand-solid);
+  color: #fff;
+}
+
+html[data-theme="dark"] #hero .btn-get-started:hover {
+  background: var(--brand-solid-hover);
+}
+
+html[data-theme="dark"] #hero .carousel-indicators button.active,
+html[data-theme="dark"] #hero .carousel-indicators li.active {
+  background: var(--brand-accent);
+}
+
+/* --- Общие секции и хлебные крошки --- */
+html[data-theme="dark"] .section-bg {
+  background-color: var(--bg-surface);
+}
+
+html[data-theme="dark"] .section-title h2 {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .section-title h2::after {
+  background: var(--brand-accent);
+}
+
+html[data-theme="dark"] .section-title p {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .breadcrumbs {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] .breadcrumbs h1,
+html[data-theme="dark"] .breadcrumbs h2 {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .breadcrumbs ol {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .breadcrumbs ol li + li::before {
+  color: var(--text-muted);
+}
+
+/* --- О нас, счётчики, клиенты, преимущества --- */
+html[data-theme="dark"] .about .content ul i {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .skills-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .skills-card p {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .clients img {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 10px 14px;
+  border-radius: 8px;
+  filter: grayscale(100%) contrast(1.05);
+}
+
+html[data-theme="dark"] .clients img:hover {
+  filter: none;
+}
+
+html[data-theme="dark"] .services .icon-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] .services .icon-box i {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .services .icon-box h3 a,
+html[data-theme="dark"] .services .icon-box h4 a {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .services .icon-box:hover h3 a,
+html[data-theme="dark"] .services .icon-box:hover h4 a {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .services .icon-box p {
+  color: var(--text-secondary);
+}
+
+/* --- Аттестаты, руководство, вкладки (goals, requisites) --- */
+html[data-theme="dark"] .portfolio-details .portfolio-info {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .portfolio-details .portfolio-info h3 {
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .team .member {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .team .member h4,
+html[data-theme="dark"] #team .member .member-info span,
+html[data-theme="dark"] #team .member .member-info h4 {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .team .member span::after {
+  background: var(--border-strong);
+}
+
+html[data-theme="dark"] .team .member p {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .features .nav-link {
+  color: var(--text-secondary);
+  border-right-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .features .nav-link:hover,
+html[data-theme="dark"] .features .nav-link.active {
+  color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  background: transparent;
+}
+
+html[data-theme="dark"] .features .details h3 {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .features .details p {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 992px) {
+  html[data-theme="dark"] .features .nav-link.active {
+    color: #fff;
+    background: var(--brand-solid);
+  }
+}
+
+/* --- FAQ, таблицы, текстовые страницы --- */
+html[data-theme="dark"] .faq .faq-item {
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .faq .faq-item i {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .table {
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .table > :not(caption) > * > * {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-bottom-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .section-content h2,
+html[data-theme="dark"] .ideology-section h2 {
+  color: var(--text-heading);
+  border-bottom-color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .section-content p,
+html[data-theme="dark"] .ideology-section p,
+html[data-theme="dark"] .ideology-section ul li {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .ppo-table thead tr {
+  background: var(--bg-surface-alt);
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .ppo-table tbody tr:nth-child(even) {
+  background: var(--bg-surface);
+}
+
+html[data-theme="dark"] .ppo-table tbody td {
+  border-bottom-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .ppo-table caption {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .doc-link-block,
+html[data-theme="dark"] .ideology-nav a {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  border-left-color: var(--brand-accent);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .doc-link-block:hover,
+html[data-theme="dark"] .ideology-nav a:hover {
+  background: var(--bg-hover);
+  color: var(--brand-accent-hover);
+}
+
+html[data-theme="dark"] .doc-link-block i {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .year-banner-block {
+  background: linear-gradient(135deg, rgba(148, 30, 14, 0.18) 0%, #1a2029 100%);
+  border-color: rgba(229, 115, 93, 0.35);
+}
+
+html[data-theme="dark"] .section-divider {
+  border-top-color: var(--border-subtle);
+}
+
+/* Логотипы общественных организаций на светлой подложке для сохранения контраста */
+html[data-theme="dark"] img[src*="ideology-"][src$="-logo.png"] {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* Встроенные стили на idiology.html */
+html[data-theme="dark"] #ideology-main p[style],
+html[data-theme="dark"] #ideology-main ul[style] {
+  color: var(--text-primary) !important;
+}
+
+html[data-theme="dark"] #ideology-main h3[style] {
+  color: var(--text-heading) !important;
+}
+
+html[data-theme="dark"] #ideology-main blockquote[style] {
+  color: var(--text-secondary) !important;
+  border-left-color: var(--brand-accent) !important;
+}
+
+/* Встроенные стили на procedure.html (Обращение граждан и юридических лиц) */
+html[data-theme="dark"] #appeals div[style*="#f8f9fa"],
+html[data-theme="dark"] #appeals div[style*="#fff;"] {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme="dark"] #appeals .alert,
+html[data-theme="dark"] #appeals div[style*="#fff3cd"] {
+  background: rgba(217, 155, 38, 0.14) !important;
+  border: 1px solid rgba(227, 179, 65, 0.35) !important;
+  border-left: 5px solid var(--brand-accent) !important;
+  color: var(--text-primary) !important;
+}
+
+html[data-theme="dark"] #appeals h4[style] {
+  color: var(--text-heading) !important;
+  border-bottom-color: var(--brand-accent) !important;
+}
+
+html[data-theme="dark"] #appeals h5[style],
+html[data-theme="dark"] #appeals h6[style],
+html[data-theme="dark"] #appeals a[style] {
+  color: var(--brand-accent) !important;
+}
+
+html[data-theme="dark"] #appeals i[style*="#856404"] {
+  color: #e3b341 !important;
+}
+
+/* Организационная структура (structure.html) */
+html[data-theme="dark"] .org-frame {
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .org-frame__label {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .org-frame__box {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .org-frame__box span {
+  color: var(--text-secondary);
+}
+
+/* --- Контакты и карты --- */
+html[data-theme="dark"] .contact .info {
+  background: transparent;
+}
+
+html[data-theme="dark"] .contact .info i {
+  background: var(--bg-surface-alt);
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .contact .info h4 {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .contact .info p {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .contact .info .email:hover i,
+html[data-theme="dark"] .contact .info .address:hover i,
+html[data-theme="dark"] .contact .info .phone:hover i {
+  background: var(--brand-solid);
+  color: #fff;
+}
+
+html[data-theme="dark"] .map-embed {
+  filter: brightness(0.88) contrast(1.04);
+  border-radius: 6px;
+}
+
+/* --- Новости / Блог --- */
+html[data-theme="dark"] .blog .entry,
+html[data-theme="dark"] .blog .sidebar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .blog .entry .entry-title a,
+html[data-theme="dark"] .blog .sidebar .sidebar-title,
+html[data-theme="dark"] .blog .sidebar .recent-posts h4 a {
+  color: var(--text-heading);
+}
+
+html[data-theme="dark"] .blog .entry .entry-title a:hover,
+html[data-theme="dark"] .blog .sidebar .recent-posts h4 a:hover {
+  color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .blog .entry .entry-meta,
+html[data-theme="dark"] .blog .entry .entry-meta a,
+html[data-theme="dark"] .blog .sidebar .recent-posts time {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .blog .entry .entry-content blockquote {
+  background-color: var(--bg-surface-alt);
+}
+
+html[data-theme="dark"] .blog .entry .entry-content blockquote p {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .blog .entry .entry-content blockquote::after {
+  background-color: var(--brand-accent);
+}
+
+html[data-theme="dark"] .blog .blog-pagination li a {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .blog .blog-pagination li.active,
+html[data-theme="dark"] .blog .blog-pagination li:hover {
+  background: var(--brand-solid);
+}
+
+html[data-theme="dark"] .blog .blog-pagination li.active a,
+html[data-theme="dark"] .blog .blog-pagination li:hover a {
+  color: #fff;
+}
+
+/* --- Подвал и cookie-баннер --- */
+html[data-theme="dark"] #footer {
+  background: #0d1015;
+  border-top: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] #footer .footer-top {
+  background: #141921;
+}
+
+html[data-theme="dark"] #footer .footer-top .social-links a:hover {
+  background: var(--brand-solid);
+}
+
+html[data-theme="dark"] .cookie-banner {
+  background: #1f2630;
+  border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .cookie-banner__btn--accept {
+  background: var(--brand-solid);
+}
+
+html[data-theme="dark"] .cookie-banner__btn--accept:hover {
+  background: var(--brand-solid-hover);
+}
+
+html[data-theme="dark"] .cookie-banner__btn--decline {
+  background: #3a4454;
+}
+
+html[data-theme="dark"] .cookie-banner__btn--decline:hover {
+  background: #495569;
+}

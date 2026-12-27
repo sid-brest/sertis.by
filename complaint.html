@@ -53,6 +53,7 @@
     />
 
     <!-- Template Main CSS File -->
+    <script>(function(){try{var t=localStorage.getItem("sertis_theme");if(t!=="dark"&&t!=="light"){var m=document.cookie.match(/(?:^|;\s*)sertis_theme=(dark|light)(?:;|$)/);t=m?m[1]:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     <link href="assets/css/style.css" rel="stylesheet" />
     <link href="assets/css/search.css" rel="stylesheet" />
 
@@ -206,6 +207,20 @@
           aria-controls="searchModal"
         >
           <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+
+        <!-- ====== ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ ====== -->
+        <button
+          type="button"
+          class="header-theme-btn notranslate"
+          id="headerThemeBtn"
+          translate="no"
+          aria-label="Переключить тему"
+          title="Переключить тему"
+          aria-pressed="false"
+        >
+          <i class="bi bi-moon-stars theme-icon-moon" aria-hidden="true"></i>
+          <i class="bi bi-sun theme-icon-sun" aria-hidden="true"></i>
         </button>
 
         <!-- ====== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====== -->
