@@ -13,7 +13,7 @@
 
 /* ── Изображения ── */
 #main .section-title img {
-  border-radius: 8px !important;
+  border-radius: 14px !important;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1) !important;
   margin-bottom: 24px !important;
 }
@@ -222,12 +222,35 @@
   #main .section-title p {
     font-size: 1.15rem !important;
   }
+
+  #main table {
+    table-layout: fixed !important;
+  }
+
+  #main table tr:first-child td,
+  #main table tr:not(:first-child) td {
+    padding: 8px 10px !important;
+    font-size: 14px !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #main table tr:not(:first-child) td:first-child {
+    min-width: 44px !important;
+    width: 52px !important;
+  }
 }
 
 /* ── Тёмная тема для confirmation.html ── */
 html[data-theme="dark"] #main .section-title p {
   color: #f1f5f9 !important;
   border-bottom-color: #e5735d !important;
+}
+
+html[data-theme="dark"] #main .section-title img {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.42) !important;
+  filter: brightness(0.95);
 }
 
 html[data-theme="dark"] #main .faq-item,

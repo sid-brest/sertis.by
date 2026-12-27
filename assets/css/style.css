@@ -856,11 +856,19 @@ section {
   text-align: center;
 }
 
+.clients .row {
+  row-gap: 12px;
+}
+
 .clients img {
+  box-sizing: content-box;
   max-width: 45%;
-  transition: all 0.4s ease-in-out;
+  height: auto;
+  transition: transform 0.4s ease-in-out, filter 0.4s ease-in-out;
   display: inline-block;
-  padding: 15px 0;
+  padding: 8px 12px;
+  margin: 7px 0;
+  border-radius: 10px;
   filter: grayscale(100%);
 }
 
@@ -871,7 +879,8 @@ section {
 
 @media (max-width: 768px) {
   .clients img {
-    max-width: 40%;
+    max-width: 42%;
+    padding: 8px 10px;
   }
 }
 
@@ -882,6 +891,10 @@ section {
   margin-bottom: 20px;
   padding: 30px;
   border-radius: 6px;
+}
+
+.services .icon-box img {
+  border-radius: 12px !important;
 }
 
 .services .icon-box i {
@@ -930,10 +943,13 @@ section {
   transition: 0.3s;
   position: relative;
   overflow: hidden;
+  border-radius: 12px;
   z-index: 1;
 }
 
 .portfolio-details .portfolio-wrap img {
+  display: block;
+  border-radius: 12px;
   transition: all ease-in-out 0.3s;
 }
 
@@ -1065,6 +1081,10 @@ section {
 
 .features .tab-pane.active {
   animation: fadeIn 0.5s ease-out;
+}
+
+.features .tab-pane img {
+  border-radius: 14px;
 }
 
 .features .details h3 {
@@ -1204,7 +1224,7 @@ a.doc-link > i[class*="bi-file-earmark"] {
 .section-banner {
   width: 100%;
   max-width: 500px;
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 20px;
   display: block;
 }
@@ -1244,6 +1264,19 @@ a.doc-link > i[class*="bi-file-earmark"] {
   color: var(--brand-slate);
   margin-bottom: 8px;
   text-align: left;
+}
+
+@media (max-width: 575.98px) {
+  .ppo-table {
+    font-size: 13px;
+    table-layout: fixed;
+  }
+
+  .ppo-table thead th,
+  .ppo-table tbody td {
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+  }
 }
 
 .doc-link-block {
@@ -1451,6 +1484,8 @@ a.doc-link > i[class*="bi-file-earmark"] {
 .blog .entry {
   padding: 30px;
   margin-bottom: 60px;
+  border-radius: 10px;
+  overflow: hidden;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
@@ -1458,6 +1493,10 @@ a.doc-link > i[class*="bi-file-earmark"] {
   max-height: 440px;
   margin: -30px -30px 20px -30px;
   overflow: hidden;
+}
+
+.blog .entry .entry-content img {
+  border-radius: 10px;
 }
 
 .blog .entry .entry-title {
@@ -1588,6 +1627,7 @@ a.doc-link > i[class*="bi-file-earmark"] {
 .blog .sidebar {
   padding: 30px;
   margin: 0 0 60px 20px;
+  border-radius: 10px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
@@ -1611,6 +1651,7 @@ a.doc-link > i[class*="bi-file-earmark"] {
 .blog .sidebar .recent-posts img {
   width: 80px;
   float: left;
+  border-radius: 6px;
 }
 
 .blog .sidebar .recent-posts h4 {
@@ -2245,8 +2286,6 @@ html[data-theme="dark"] .skills-card p {
 
 html[data-theme="dark"] .clients img {
   background: rgba(255, 255, 255, 0.92);
-  padding: 10px 14px;
-  border-radius: 8px;
   filter: grayscale(100%) contrast(1.05);
 }
 
@@ -2417,7 +2456,31 @@ html[data-theme="dark"] .section-divider {
 html[data-theme="dark"] img[src*="ideology-"][src$="-logo.png"] {
   background: rgba(255, 255, 255, 0.92);
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 12px;
+}
+
+/* Мягкое оформление светлых и контентных изображений в тёмной теме */
+html[data-theme="dark"] .features .tab-pane img,
+html[data-theme="dark"] .portfolio-details .portfolio-wrap,
+html[data-theme="dark"] .section-banner,
+html[data-theme="dark"] .services .icon-box img {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="dark"] .features .tab-pane img {
+  border-radius: 14px !important;
+  filter: brightness(0.95);
+}
+
+html[data-theme="dark"] .portfolio-details .portfolio-wrap {
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="dark"] .section-banner,
+html[data-theme="dark"] .services .icon-box img {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  filter: brightness(0.96);
 }
 
 /* Встроенные стили на idiology.html */
