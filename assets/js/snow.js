@@ -3,28 +3,12 @@
    по 28/29 февраля).
    - Предрендер спрайтов в offscreen-canvas — минимальная нагрузка на CPU/GPU;
    - Автопауза при скрытии вкладки (visibilitychange);
-   - Учёт системной настройки prefers-reduced-motion;
    - Не перехватывает клики (pointer-events: none) и скрывается при печати.
    ========================================================================== */
 (() => {
   "use strict";
 
   if (document.getElementById("winter-snow-canvas")) return;
-
-  const isForcedOn = () => {
-    try {
-      const p = new URLSearchParams(location.search).get("snow");
-      return p === "1" || p === "on";
-    } catch {
-      return false;
-    }
-  };
-
-  const motionQuery = window.matchMedia
-    ? window.matchMedia("(prefers-reduced-motion: reduce)")
-    : null;
-
-  if (motionQuery && motionQuery.matches && !isForcedOn()) return;
 
   /* ------------------------- Спрайты снежинок ------------------------- */
   // Мягкая снежинка с лёгким ледяным ореолом — заметна и на белом фоне, и на тёмном.
@@ -217,13 +201,6 @@
     }
   };
 
-  const destroy = () => {
-    stop();
-    if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
-    window.removeEventListener("resize", onResize);
-    document.removeEventListener("visibilitychange", onVisibilityChange);
-  };
-
   let resizeTimer = 0;
   const onResize = () => {
     window.clearTimeout(resizeTimer);
@@ -239,12 +216,6 @@
   resize();
   window.addEventListener("resize", onResize, { passive: true });
   document.addEventListener("visibilitychange", onVisibilityChange);
-
-  if (motionQuery && typeof motionQuery.addEventListener === "function") {
-    motionQuery.addEventListener("change", (e) => {
-      if (e.matches && !isForcedOn()) destroy();
-    });
-  }
 
   start();
 })();

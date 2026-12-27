@@ -323,11 +323,6 @@
 
     if (forced === false || (forced !== true && !isWinterSeason())) return;
 
-    const reducedMotion =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion && forced !== true) return;
-
     if (document.getElementById("winter-snow-script")) return;
 
     let snowSrc = "assets/js/snow.js";
