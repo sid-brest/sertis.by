@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  const mainScriptSrc =
+    document.currentScript && document.currentScript.src
+      ? document.currentScript.src
+      : "";
+
   /* ------------------------- HTTPS редирект (только продакшен) ------------------------- */
   const isLocalHost =
     location.hostname === "localhost" ||
@@ -300,6 +305,47 @@
     });
   };
 
+  /* ------------------------- Зимний снег (1 декабря — 28/29 февраля) ------------------------- */
+  const isWinterSeason = (date = new Date()) => {
+    const month = date.getMonth(); // 0 = январь, 1 = февраль, 11 = декабрь
+    return month === 11 || month === 0 || month === 1;
+  };
+
+  const initWinterSnow = () => {
+    let forced = null;
+    try {
+      const param = new URLSearchParams(location.search).get("snow");
+      if (param === "1" || param === "on") forced = true;
+      else if (param === "0" || param === "off") forced = false;
+    } catch {
+      /* URLSearchParams недоступен */
+    }
+
+    if (forced === false || (forced !== true && !isWinterSeason())) return;
+
+    const reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion && forced !== true) return;
+
+    if (document.getElementById("winter-snow-script")) return;
+
+    let snowSrc = "assets/js/snow.js";
+    if (mainScriptSrc) {
+      try {
+        snowSrc = new URL("snow.js", mainScriptSrc).href;
+      } catch {
+        /* оставляем относительный путь */
+      }
+    }
+
+    const script = document.createElement("script");
+    script.id = "winter-snow-script";
+    script.src = snowSrc;
+    script.defer = true;
+    document.head.appendChild(script);
+  };
+
   /* ------------------------- Запуск ------------------------- */
   const init = () => {
     initLanguage();
@@ -308,6 +354,7 @@
     initHeroCarousel();
     initCounters();
     initImageFallbacks();
+    initWinterSnow();
   };
 
   if (document.readyState === "loading") {
