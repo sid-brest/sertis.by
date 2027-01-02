@@ -453,6 +453,33 @@
     document.head.appendChild(script);
   };
 
+  /* ------------------------- Автообновление года в футере ------------------------- */
+  const initCopyrightYear = () => {
+    const startYear = 2023;
+    const yearText = String(Math.max(startYear, new Date().getFullYear()));
+
+    const targets = document.querySelectorAll("[data-copyright-year]");
+    if (targets.length) {
+      targets.forEach((el) => {
+        el.textContent = yearText;
+      });
+      return;
+    }
+
+    const copyright = document.querySelector("#footer .copyright, .copyright");
+    if (!copyright) return;
+    const walker = document.createTreeWalker(copyright, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (/\b2023\s*[-–—]\s*\d{4}\b/.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(
+          /\b(2023\s*[-–—]\s*)\d{4}\b/,
+          `$1${yearText}`
+        );
+      }
+    }
+  };
+
   /* ------------------------- Запуск ------------------------- */
   const init = () => {
     initTheme();
@@ -463,6 +490,7 @@
     initCounters();
     initImageFallbacks();
     initWinterSnow();
+    initCopyrightYear();
   };
 
   if (document.readyState === "loading") {
